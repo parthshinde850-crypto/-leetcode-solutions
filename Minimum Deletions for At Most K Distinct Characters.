@@ -1,0 +1,17 @@
+class Solution:
+    def minDeletion(self, s: str, k: int) -> int:
+        hash_map = {}
+
+        for char in s:
+            hash_map[char] = hash_map.get(char, 0) + 1
+
+        freq = list(hash_map.values())
+        freq.sort()
+
+        total = 0
+        remove = len(freq) - k
+
+        for i in range(remove):
+            total += freq[i]
+
+        return total
